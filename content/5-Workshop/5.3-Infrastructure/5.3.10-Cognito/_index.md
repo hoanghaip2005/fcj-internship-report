@@ -95,3 +95,11 @@ Read-only captures from the existing lab. Remaining API/Lambda/DynamoDB integrat
 ### Cognito mapping
 
 Complete pool/client/groups first, then return to IAM, Lambda and API integration. Captured images show existing lab configuration; they are not proof of a new manual deployment. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+
+### Integration evidence — 2026-11-28
+
+![08-api-jwt-authorizer](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/08-api-jwt-authorizer.png)
+
+![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
+
+![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)

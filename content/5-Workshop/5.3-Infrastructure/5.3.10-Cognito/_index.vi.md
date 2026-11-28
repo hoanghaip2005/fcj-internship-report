@@ -83,7 +83,7 @@ Scope aws.cognito.signin.user.admin cho phép hoạt động access-token của 
 
 ## Ảnh kiểm chứng cấu hình hiện có — 28/11/2026
 
-Ảnh chụp chỉ đọc từ môi trường lab hiện có, không chứng minh nhóm đã thực hiện lại các bước tạo thủ công. Ảnh chi tiết app client xác nhận không secret, auth flows và token settings; các ảnh tích hợp API/Lambda/DynamoDB vẫn cần bổ sung.
+Ảnh chụp chỉ đọc từ môi trường lab hiện có, không chứng minh nhóm đã thực hiện lại các bước tạo thủ công. Ảnh chi tiết app client xác nhận không secret, auth flows và token settings; ảnh tích hợp API/Lambda/DynamoDB đã bổ sung bên dưới.
 
 ![01-pool-overview](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/01-pool-overview.png)
 
@@ -100,3 +100,11 @@ Scope aws.cognito.signin.user.admin cho phép hoạt động access-token của 
 ### Cognito mapping
 
 Hoàn thành pool/client/groups trước, sau đó quay lại IAM, Lambda và API. Ảnh đã chụp là cấu hình lab hiện có, không chứng minh bản manual mới đã triển khai. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+
+### Integration evidence — 2026-11-28
+
+![08-api-jwt-authorizer](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/08-api-jwt-authorizer.png)
+
+![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
+
+![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)

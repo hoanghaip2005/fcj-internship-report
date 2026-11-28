@@ -57,7 +57,7 @@ Chụp sau khi Console hiển thị trạng thái đã lưu:
 - DynamoDB Customers/Business ACTIVE + key schema.
 - Browser `/auth` và `/admin` sau login; không chụp password/token.
 
-Đã có ảnh Console thật cho pool overview, sign-in, sign-up, app client và groups. Các ảnh Gateway JWT, biến môi trường Lambda, schema Customers/Business và điều hướng `/auth` → role vẫn **CHƯA XÁC MINH**. Ảnh resource hiện có không được mô tả là ảnh chạy wizard tạo mới; không dùng ảnh mô phỏng.
+Đã có ảnh Console thật cho pool overview, sign-in, sign-up, app client, groups và Gateway JWT. Đã bổ sung ảnh Lambda và schema Customers/Business bên dưới; riêng điều hướng `/auth` → role vẫn **CHƯA XÁC MINH**. Ảnh resource hiện có không được mô tả là ảnh chạy wizard tạo mới; không dùng ảnh mô phỏng.
 
 ## COST và architecture
 
@@ -87,3 +87,11 @@ Không dùng Identity Pool/STS hoặc IAM user cho đăng nhập website. Group 
 Khi login 401: kiểm tra email_verified, access token thay vì ID token, issuer/client/scope, trạng thái Enabled và phiên chưa bị thu hồi. Khi 403: kiểm tra group/quyền endpoint; không đổi CORS hoặc dùng API key để bỏ qua RBAC. Thiếu IAM sẽ hiện AccessDenied ở CloudWatch, khác lỗi JWT.
 
 [Cognito setup and Console evidence]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}})
+
+### Integration evidence — 2026-11-28
+
+![08-api-jwt-authorizer](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/08-api-jwt-authorizer.png)
+
+![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
+
+![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)

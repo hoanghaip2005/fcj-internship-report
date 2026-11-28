@@ -23,7 +23,7 @@ The current extended FLASHRUSH adds Cognito as service 10, customer/staff shared
 
 ## Screenshot acceptance
 
-Required: saved pool overview, sign-in/password policy, public app client and auth flows, groups, Gateway JWT, redacted Lambda env and Customers/Business key schemas. Also capture shared /auth and role-correct destination. Console captures now exist for pool overview, sign-in, sign-up, app client and groups; Gateway JWT, Lambda env, DynamoDB schemas and browser role routing remain PENDING. Existing-resource screenshots must not be described as creation wizard execution. Never fabricate evidence.
+Required: saved pool overview, sign-in/password policy, public app client and auth flows, groups, Gateway JWT, redacted Lambda env and Customers/Business key schemas. Also capture shared /auth and role-correct destination. Console captures now exist for pool overview, sign-in, sign-up, app client, groups and Gateway JWT; Lambda env and DynamoDB schemas are now captured below; browser role routing remains PENDING. Existing-resource screenshots must not be described as creation wizard execution. Never fabricate evidence.
 
 ## Cost and diagram acceptance
 
@@ -57,3 +57,11 @@ Website sign-in uses User Pools, not Identity Pools/STS or IAM console users. Th
 For login 401, check email_verified, access rather than ID token, issuer/client/scope, Enabled state and revocation. For 403, check group/endpoint permissions; do not bypass RBAC using an API key or CORS changes. Missing IAM produces AccessDenied in CloudWatch, a different failure.
 
 [Cognito setup and Console evidence]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}})
+
+### Integration evidence — 2026-11-28
+
+![08-api-jwt-authorizer](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/08-api-jwt-authorizer.png)
+
+![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
+
+![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)
