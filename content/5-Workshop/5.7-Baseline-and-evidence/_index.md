@@ -23,7 +23,7 @@ The current extended FLASHRUSH adds Cognito as service 10, customer/staff shared
 
 ## Screenshot acceptance
 
-Required: saved pool overview, sign-in/password policy, public app client and auth flows, groups, Gateway JWT, redacted Lambda env and Customers/Business key schemas. Also capture shared /auth and role-correct destination. Console captures now exist for pool overview, sign-in, sign-up, app client, groups and Gateway JWT; Lambda env and DynamoDB schemas are now captured below; browser role routing remains PENDING. Existing-resource screenshots must not be described as creation wizard execution. Never fabricate evidence.
+Required: saved pool overview, sign-in/password policy, public app client and auth flows, groups, Gateway JWT, redacted Lambda env and Customers/Business key schemas. Also capture shared /auth and role-correct destination. Console captures now exist for pool overview, sign-in, sign-up, app client, groups and Gateway JWT; Lambda env and DynamoDB schemas are now captured below; browser role routing is now captured for owner `/auth` → `/admin`; customer/warehouse negative cases remain unverified. Existing-resource screenshots must not be described as creation wizard execution. Never fabricate evidence.
 
 ## Cost and diagram acceptance
 

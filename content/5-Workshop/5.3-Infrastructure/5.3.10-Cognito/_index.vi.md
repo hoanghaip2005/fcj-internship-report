@@ -108,3 +108,7 @@ Hoàn thành pool/client/groups trước, sau đó quay lại IAM, Lambda và AP
 ![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
 
 ![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)
+
+![Màn đăng nhập chung khách hàng và admin](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/11-shared-auth.png)
+
+![Owner được chuyển tới tổng quan Admin sau đăng nhập chung](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/12-owner-admin.png)

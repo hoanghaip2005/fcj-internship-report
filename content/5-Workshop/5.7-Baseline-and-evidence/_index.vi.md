@@ -57,7 +57,7 @@ Chụp sau khi Console hiển thị trạng thái đã lưu:
 - DynamoDB Customers/Business ACTIVE + key schema.
 - Browser `/auth` và `/admin` sau login; không chụp password/token.
 
-Đã có ảnh Console thật cho pool overview, sign-in, sign-up, app client, groups và Gateway JWT. Đã bổ sung ảnh Lambda và schema Customers/Business bên dưới; riêng điều hướng `/auth` → role vẫn **CHƯA XÁC MINH**. Ảnh resource hiện có không được mô tả là ảnh chạy wizard tạo mới; không dùng ảnh mô phỏng.
+Đã có ảnh Console thật cho pool overview, sign-in, sign-up, app client, groups và Gateway JWT. Đã bổ sung ảnh Lambda và schema Customers/Business bên dưới; đã chụp owner `/auth` → `/admin`; các case âm customer/warehouse vẫn **CHƯA XÁC MINH**. Ảnh resource hiện có không được mô tả là ảnh chạy wizard tạo mới; không dùng ảnh mô phỏng.
 
 ## COST và architecture
 

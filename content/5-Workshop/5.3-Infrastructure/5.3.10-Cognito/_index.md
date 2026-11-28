@@ -103,3 +103,7 @@ Complete pool/client/groups first, then return to IAM, Lambda and API integratio
 ![09-dynamodb-customer-business](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/09-dynamodb-customer-business.png)
 
 ![10-lambda-env-redacted](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/10-lambda-env-redacted.png)
+
+![Shared customer and admin login](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/11-shared-auth.png)
+
+![Owner redirected to Admin overview after shared login](/images/5-Workshop/FLASHRUSH/evidence/5.3.10-Cognito/12-owner-admin.png)

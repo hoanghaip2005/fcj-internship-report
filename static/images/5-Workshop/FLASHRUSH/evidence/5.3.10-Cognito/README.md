@@ -10,3 +10,4 @@ Remaining evidence: redacted Lambda environment variables, Customers/Business Dy
 
 No synthetic screenshot is stored here. Read-only JSON inventory is under `/downloads/flashrush-extended/verified-lab-config-20261128.json`.
 `nAdditional captures: 07 API route tree, 08 JWT issuer/audience, 09 DynamoDB ACTIVE keys, 10 Lambda environment (sensitive row masked). Remaining: browser role routing.
+`nCaptured browser evidence: 11 shared /auth screen; 12 owner redirect to /admin. Password/token were not captured.
