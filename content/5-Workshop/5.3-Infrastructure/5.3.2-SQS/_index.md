@@ -91,4 +91,4 @@ These shared images document the original manual exercise. Settings before Save 
 
 ### Cognito mapping
 
-Do not pass access/refresh tokens through queue messages. Worker uses its execution role and stored order/customer references; no browser JWT authorizer attaches to SQS. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Do not pass access/refresh tokens through queue messages. Worker uses its execution role and stored order/customer references; no browser JWT authorizer attaches to SQS.

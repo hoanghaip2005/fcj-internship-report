@@ -180,4 +180,4 @@ Không seed record customer giả để vượt Cognito, không lưu password/to
 
 ### Cognito mapping
 
-Customers.userId là sub Cognito đã xác minh, không phải email. Xóa user Cognito không tự xóa dữ liệu Customers/Business. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Customers.userId là sub Cognito đã xác minh, không phải email. Xóa user Cognito không tự xóa dữ liệu Customers/Business.

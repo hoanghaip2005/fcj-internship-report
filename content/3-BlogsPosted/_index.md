@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-The following five technical articles were shared in the [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) community:
+The following 3 technical articles were shared in the [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj) community:
 
 ### 3.1. [Blog 1 Autoscaling Kubernetes Infrastructure on AWS with Karpenter and Amazon EKS](3.1-Blog1/)
 How Karpenter provisions right-sized EC2 nodes for pending pods according to resource constraints and available capacity, consolidates unneeded nodes to cut costs, and what to watch out for when running it on Amazon EKS.

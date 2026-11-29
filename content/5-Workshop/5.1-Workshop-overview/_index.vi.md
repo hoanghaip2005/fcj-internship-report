@@ -83,4 +83,4 @@ Sơ đồ cũ hai bảng/guest cần được người vẽ cập nhật Cognito
 
 ### Cognito mapping
 
-Project đầy đủ: 10 dịch vụ, 5 bảng, JWT từ User Pool; không cần Identity Pool/STS. Track guest là phạm vi riêng. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Project đầy đủ: 10 dịch vụ, 5 bảng, JWT từ User Pool; không cần Identity Pool/STS. Track guest là phạm vi riêng.

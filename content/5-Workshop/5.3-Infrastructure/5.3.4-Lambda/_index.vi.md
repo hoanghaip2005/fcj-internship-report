@@ -297,4 +297,4 @@ CUSTOMER_ISSUER=https://cognito-idp.us-east-1.amazonaws.com/YOUR_MANUAL_POOL_ID
 
 ### Cognito mapping
 
-USER_POOL_CLIENT_ID và CUSTOMER_CLIENT_ID phải bằng client frontend/audience authorizer. CUSTOMER_ISSUER phải đúng issuer pool. Business identity đọc group Cognito thật; customer identity yêu cầu email đã xác minh. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+USER_POOL_CLIENT_ID và CUSTOMER_CLIENT_ID phải bằng client frontend/audience authorizer. CUSTOMER_ISSUER phải đúng issuer pool. Business identity đọc group Cognito thật; customer identity yêu cầu email đã xác minh.

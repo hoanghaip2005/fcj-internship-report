@@ -81,4 +81,4 @@ Xóa User Pool làm mất user/group và không phải thao tác có thể khôi
 
 ### Cognito mapping
 
-Dùng mapping inventory để tìm mọi client/authorizer/Lambda/frontend dùng pool trước khi xóa. Xóa pool không dọn DynamoDB/S3; xóa IAM user không thuộc cleanup Cognito website. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Dùng mapping inventory để tìm mọi client/authorizer/Lambda/frontend dùng pool trước khi xóa. Xóa pool không dọn DynamoDB/S3; xóa IAM user không thuộc cleanup Cognito website.

@@ -168,4 +168,4 @@ API also needs MONITORING_API_FUNCTION, MONITORING_WORKER_FUNCTION, MONITORING_Q
 
 ### Cognito mapping
 
-USER_POOL_CLIENT_ID and CUSTOMER_CLIENT_ID must equal frontend client ID and authorizer audience. CUSTOMER_ISSUER must be the exact pool issuer. Business identity reads live Cognito groups; customer identity requires verified email. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+USER_POOL_CLIENT_ID and CUSTOMER_CLIENT_ID must equal frontend client ID and authorizer audience. CUSTOMER_ISSUER must be the exact pool issuer. Business identity reads live Cognito groups; customer identity requires verified email.

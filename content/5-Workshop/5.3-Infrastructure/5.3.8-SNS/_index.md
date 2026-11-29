@@ -103,4 +103,4 @@ These shared images document the original manual exercise. Settings before Save 
 
 ### Cognito mapping
 
-SNS alarm subscription confirmation is separate from Cognito email verification. Confirming either email does not confirm the other or grant application roles. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+SNS alarm subscription confirmation is separate from Cognito email verification. Confirming either email does not confirm the other or grant application roles.

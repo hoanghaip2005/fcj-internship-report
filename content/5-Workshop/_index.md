@@ -23,4 +23,4 @@ Console screenshots are historical configuration evidence, not proof that every 
 
 ## Current full-feature track
 
-Apply Cognito/Customers/Business and unified login/RBAC/cart/vouchers/real monitoring through [5.3.10]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}) and each service page's required full-project section. Legacy guest instructions alone do not configure the full project. Historical screenshots cover nine core services; Cognito screenshots await an authenticated Console session. [Evidence status]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}}).
+Apply Cognito/Customers/Business and unified login/RBAC/cart/vouchers/real monitoring through [5.3.10]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}) and each service page's required full-project section. Legacy guest instructions alone do not configure the full project. Historical screenshots cover nine core services; Cognito screenshots await an authenticated Console session.

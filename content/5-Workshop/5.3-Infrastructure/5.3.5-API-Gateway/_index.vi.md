@@ -264,4 +264,4 @@ Anonymous route protected phải 401; customer thiếu role admin phải 403. N�
 
 ### Cognito mapping
 
-Gắn JWT cho GET /auth/me, POST /auth/logout và từng route /me, /admin trong ma trận. Đăng ký/xác nhận/login/new-password vẫn public. Audience là public client ID, không phải pool ID. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Gắn JWT cho GET /auth/me, POST /auth/logout và từng route /me, /admin trong ma trận. Đăng ký/xác nhận/login/new-password vẫn public. Audience là public client ID, không phải pool ID.

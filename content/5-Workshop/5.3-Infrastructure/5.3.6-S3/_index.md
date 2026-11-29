@@ -47,4 +47,4 @@ These shared images document the original manual exercise. Settings before Save 
 
 ### Cognito mapping
 
-Keep the website bucket private behind CloudFront OAC. Cognito login does not require public S3, Identity Pools or direct browser AWS credentials. Do not upload .env or session artifacts. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Keep the website bucket private behind CloudFront OAC. Cognito login does not require public S3, Identity Pools or direct browser AWS credentials. Do not upload .env or session artifacts.

@@ -112,4 +112,4 @@ Do not forge customer records to bypass Cognito or store passwords/tokens. API w
 
 ### Cognito mapping
 
-Customers.userId is the verified Cognito sub, not email. Removing a Cognito user does not automatically delete Customers/Business records. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Customers.userId is the verified Cognito sub, not email. Removing a Cognito user does not automatically delete Customers/Business records.

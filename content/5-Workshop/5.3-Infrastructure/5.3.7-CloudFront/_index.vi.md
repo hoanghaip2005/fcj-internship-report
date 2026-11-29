@@ -295,4 +295,4 @@ Sau upload dist: assets trước, index cuối, invalidation `/*`, chờ Complet
 
 ### Cognito mapping
 
-SPA rewrite phải phục vụ /auth, /account, /admin; không biến lỗi API thành HTML. Domain CloudFront phải khớp CORS API. Password auth trực tiếp không cần callback hosted login. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+SPA rewrite phải phục vụ /auth, /account, /admin; không biến lỗi API thành HTML. Domain CloudFront phải khớp CORS API. Password auth trực tiếp không cần callback hosted login.

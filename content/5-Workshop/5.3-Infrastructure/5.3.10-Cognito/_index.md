@@ -67,7 +67,7 @@ CLI configuration reads succeeded, but this automated browser has no valid AWS C
 
 Without signing in: products 200; protected profile 401. With authorized test identities: customer private reads work and admin write attempts return 403; staff receive the documented endpoint permissions; logout revokes/clears the session. A checkout test requires isolated fixtures and permission because it writes orders/stock/voucher usage. Do not send email or create purchases merely for screenshots.
 
-Add Cognito clients/pool/groups and Customers/Business to the cleanup inventory. Deleting a pool removes users and is destructive; never delete the reference/shared pool. Cost needs actual Cognito MAU/tier and additional table/request/log assumptions. [Evidence and cost status]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}}).
+Add Cognito clients/pool/groups and Customers/Business to the cleanup inventory. Deleting a pool removes users and is destructive; never delete the reference/shared pool. Cost needs actual Cognito MAU/tier and additional table/request/log assumptions.
 
 ## Official references
 
@@ -94,7 +94,7 @@ Read-only captures from the existing lab. Remaining API/Lambda/DynamoDB integrat
 
 ### Cognito mapping
 
-Complete pool/client/groups first, then return to IAM, Lambda and API integration. Captured images show existing lab configuration; they are not proof of a new manual deployment. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Complete pool/client/groups first, then return to IAM, Lambda and API integration. Captured images show existing lab configuration; they are not proof of a new manual deployment.
 
 ### Integration evidence — 2026-11-28
 

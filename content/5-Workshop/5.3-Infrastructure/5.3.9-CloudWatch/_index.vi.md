@@ -633,4 +633,4 @@ AWS Documentation Amazon CloudWatch Logs: https://docs.aws.amazon.com/AmazonClou
 
 ### Cognito mapping
 
-Monitoring API cần JWT nhân viên, quyền backend và quyền đọc CloudWatch của execution role API. Owner/manager được monitoring; support không tự có quyền. Không log password, bearer token hoặc mã xác minh. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Monitoring API cần JWT nhân viên, quyền backend và quyền đọc CloudWatch của execution role API. Owner/manager được monitoring; support không tự có quyền. Không log password, bearer token hoặc mã xác minh.

@@ -183,4 +183,4 @@ These shared images document the original manual exercise. Settings before Save 
 
 ### Cognito mapping
 
-Monitoring API uses staff JWT plus backend permissions and API execution-role CloudWatch read permissions. Owner/manager can access monitoring; support is not automatically authorized. Never log passwords, bearer tokens or verification codes. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Monitoring API uses staff JWT plus backend permissions and API execution-role CloudWatch read permissions. Owner/manager can access monitoring; support is not automatically authorized. Never log passwords, bearer tokens or verification codes.

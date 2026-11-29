@@ -1,5 +1,5 @@
 ---
-title: "Proposal (Đề xuất giải pháp Workshop)"
+title: "Proposal"
 weight: 2
 chapter: false
 pre: "<b>2. </b> "

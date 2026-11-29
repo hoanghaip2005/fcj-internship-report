@@ -60,4 +60,4 @@ Current main-push automation publishes **lab frontend only** after checks. It do
 
 ### Cognito mapping
 
-Use the same-environment VITE_API_BASE_URL, VITE_COGNITO_CLIENT_ID and VITE_COGNITO_REGION. The shared /auth view calls /auth/me for roles. Frontend-only CI does not update Cognito, API routes or Lambda configuration. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Use the same-environment VITE_API_BASE_URL, VITE_COGNITO_CLIENT_ID and VITE_COGNITO_REGION. The shared /auth view calls /auth/me for roles. Frontend-only CI does not update Cognito, API routes or Lambda configuration.

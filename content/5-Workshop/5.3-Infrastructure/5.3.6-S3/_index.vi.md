@@ -80,4 +80,4 @@ Cấu hình cần giữ cho luồng CloudFront: Static website hosting = Disable
 
 ### Cognito mapping
 
-Giữ bucket website private sau CloudFront OAC. Login Cognito không cần public S3, Identity Pool hay AWS credentials trên browser. Không upload .env hoặc session artifacts. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Giữ bucket website private sau CloudFront OAC. Login Cognito không cần public S3, Identity Pool hay AWS credentials trên browser. Không upload .env hoặc session artifacts.

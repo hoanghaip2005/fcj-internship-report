@@ -57,4 +57,4 @@ The student must update the older two-table/guest architecture with Cognito/JWT/
 
 ### Cognito mapping
 
-Full project: 10 services, five tables, User Pool JWT; no Identity Pool/STS is required. Guest track remains a separate scope. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Full project: 10 services, five tables, User Pool JWT; no Identity Pool/STS is required. Guest track remains a separate scope.

@@ -43,4 +43,4 @@ Add UserPoolId, UserPoolClientId, JWT authorizer ID, CustomersTable and Business
 
 ### Cognito mapping
 
-Inventory must record AccountId, Region, UserPoolId, UserPoolClientId, issuer, API URL and CloudFront origin before integration. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Inventory must record AccountId, Region, UserPoolId, UserPoolClientId, issuer, API URL and CloudFront origin before integration.

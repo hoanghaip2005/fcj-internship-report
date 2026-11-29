@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Dưới đây là năm bài viết kỹ thuật đã đăng tải và chia sẻ trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj), kèm ảnh minh chứng ở cuối từng bài.
+Dưới đây là 3 bài viết kỹ thuật đã đăng tải và chia sẻ trên cộng đồng [AWS Study Group](https://www.facebook.com/groups/awsstudygroupfcj), kèm ảnh minh chứng ở cuối từng bài.
 
 ### 3.1. [Blog 1 Tự động mở rộng hạ tầng Kubernetes trên AWS với Karpenter và Amazon EKS](3.1-Blog1/)
 Cách Karpenter tạo đúng loại EC2 node cho các pod đang chờ theo ràng buộc tài nguyên và khả năng cung ứng, tự dọn dẹp node dư thừa để giảm chi phí, và những điểm cần chú ý khi triển khai trên Amazon EKS.

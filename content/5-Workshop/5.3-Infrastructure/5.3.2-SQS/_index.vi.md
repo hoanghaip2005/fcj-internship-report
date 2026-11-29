@@ -124,4 +124,4 @@ Standard queue có thể giao message nhiều lần. Chống trùng nằm trong 
 
 ### Cognito mapping
 
-Không đưa access/refresh token vào message. Worker dùng execution role và tham chiếu đơn/khách đã lưu; không gắn JWT authorizer trình duyệt vào SQS. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Không đưa access/refresh token vào message. Worker dùng execution role và tham chiếu đơn/khách đã lưu; không gắn JWT authorizer trình duyệt vào SQS.

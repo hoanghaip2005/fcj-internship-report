@@ -391,4 +391,4 @@ AWS Documentation Amazon CloudWatch alarm notifications: https://docs.aws.amazon
 
 ### Cognito mapping
 
-Xác nhận email SNS alarm khác xác minh email Cognito. Xác nhận một loại không thay thế loại kia hoặc cấp role ứng dụng. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Xác nhận email SNS alarm khác xác minh email Cognito. Xác nhận một loại không thay thế loại kia hoặc cấp role ứng dụng.

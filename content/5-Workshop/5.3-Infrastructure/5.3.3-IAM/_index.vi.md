@@ -217,4 +217,4 @@ API cần Customers Query/Get/Put/Update và Business Get/Put/Scan; admin invent
 
 ### Cognito mapping
 
-Thay YOUR_USER_POOL_ID bằng cùng pool với USER_POOL_ID ở Lambda. Giới hạn Cognito Admin*/ListUsers vào ARN pool đó. Người dùng browser không được cấp IAM runtime credentials. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Thay YOUR_USER_POOL_ID bằng cùng pool với USER_POOL_ID ở Lambda. Giới hạn Cognito Admin*/ListUsers vào ARN pool đó. Người dùng browser không được cấp IAM runtime credentials.

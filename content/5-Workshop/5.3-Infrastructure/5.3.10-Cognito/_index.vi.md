@@ -99,7 +99,7 @@ Scope aws.cognito.signin.user.admin cho phép hoạt động access-token của 
 
 ### Cognito mapping
 
-Hoàn thành pool/client/groups trước, sau đó quay lại IAM, Lambda và API. Ảnh đã chụp là cấu hình lab hiện có, không chứng minh bản manual mới đã triển khai. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Hoàn thành pool/client/groups trước, sau đó quay lại IAM, Lambda và API. Ảnh đã chụp là cấu hình lab hiện có, không chứng minh bản manual mới đã triển khai.
 
 ### Integration evidence — 2026-11-28
 

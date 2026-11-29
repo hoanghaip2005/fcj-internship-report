@@ -142,4 +142,4 @@ CI/CD hiện auto phát hành **frontend lab** sau push main/checks, không tự
 
 ### Cognito mapping
 
-Dùng VITE_API_BASE_URL, VITE_COGNITO_CLIENT_ID, VITE_COGNITO_REGION cùng môi trường. Màn /auth chung gọi /auth/me để lấy role. CI chỉ frontend không cập nhật Cognito, route API hay Lambda. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Dùng VITE_API_BASE_URL, VITE_COGNITO_CLIENT_ID, VITE_COGNITO_REGION cùng môi trường. Màn /auth chung gọi /auth/me để lấy role. CI chỉ frontend không cập nhật Cognito, route API hay Lambda.

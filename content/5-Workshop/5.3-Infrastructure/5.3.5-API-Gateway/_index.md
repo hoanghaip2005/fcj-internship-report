@@ -178,4 +178,4 @@ Protected anonymous requests must return 401; customer attempts at admin writes 
 
 ### Cognito mapping
 
-Apply JWT to GET /auth/me and POST /auth/logout as well as the explicit /me and /admin route matrix. Keep registration/confirmation/login/new-password public. Audience is the public client ID, not pool ID. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Apply JWT to GET /auth/me and POST /auth/logout as well as the explicit /me and /admin route matrix. Keep registration/confirmation/login/new-password public. Audience is the public client ID, not pool ID.

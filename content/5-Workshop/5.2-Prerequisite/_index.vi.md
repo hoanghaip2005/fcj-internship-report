@@ -97,4 +97,4 @@ Inventory đầy đủ cần thêm: UserPoolId, UserPoolClientId, JWT authorizer
 
 ### Cognito mapping
 
-Inventory phải ghi AccountId, Region, UserPoolId, UserPoolClientId, issuer, API URL và CloudFront origin trước tích hợp. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Inventory phải ghi AccountId, Region, UserPoolId, UserPoolClientId, issuer, API URL và CloudFront origin trước tích hợp.

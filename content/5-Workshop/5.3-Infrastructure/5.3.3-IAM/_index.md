@@ -103,4 +103,4 @@ API needs Customers Query/Get/Put/Update and Business Get/Put/Scan; inventory tr
 
 ### Cognito mapping
 
-Replace YOUR_USER_POOL_ID with the same pool used by Lambda USER_POOL_ID. Scope Cognito Admin*/ListUsers actions to that pool ARN. Browser users receive no IAM runtime credentials. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Replace YOUR_USER_POOL_ID with the same pool used by Lambda USER_POOL_ID. Scope Cognito Admin*/ListUsers actions to that pool ARN. Browser users receive no IAM runtime credentials.

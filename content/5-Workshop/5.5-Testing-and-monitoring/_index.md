@@ -58,4 +58,4 @@ Do not send registration/invitation email or create real orders merely for scree
 
 ### Cognito mapping
 
-Separate 401 token/email/client failures from 403 role failures and 5xx IAM/config failures. Verify owner, customer and restricted staff independently; a 200 SPA deep link proves no authorization result. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Separate 401 token/email/client failures from 403 role failures and 5xx IAM/config failures. Verify owner, customer and restricted staff independently; a 200 SPA deep link proves no authorization result.

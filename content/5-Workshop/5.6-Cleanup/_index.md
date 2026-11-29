@@ -41,4 +41,4 @@ Deleting a User Pool removes users/groups and is not ordinarily reversible. Neve
 
 ### Cognito mapping
 
-Use the inventory mapping to find every client/authorizer/Lambda/frontend dependency before deleting a pool. Deleting the pool does not clean DynamoDB or S3; deleting an IAM user is unrelated to website Cognito cleanup. [Mapping Cognito]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
+Use the inventory mapping to find every client/authorizer/Lambda/frontend dependency before deleting a pool. Deleting the pool does not clean DynamoDB or S3; deleting an IAM user is unrelated to website Cognito cleanup.

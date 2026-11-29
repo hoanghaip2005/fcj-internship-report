@@ -19,8 +19,7 @@ Mục tiêu: dựng kiến trúc FLASHRUSH trên **AWS Management Console (us-ea
 
 > **Phạm vi minh chứng:** Đã có ảnh cấu hình từng dịch vụ. Kiểm thử toàn bộ luồng đặt hàng, xử lý lỗi và dọn tài nguyên cần được xác nhận riêng bằng kết quả thực tế.
 
-7. [5.7 Baseline, Cognito, chi phí và bằng chứng]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}})
 
 ## Bản đầy đủ hiện tại
 
-Workshop nay có phần mở rộng Cognito/Customers/Business, đăng nhập chung, phân quyền, giỏ/voucher và monitoring thật. Thực hiện [5.3.10]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}) cùng các mục “Cấu hình mở rộng bắt buộc” trong từng trang dịch vụ. Không dừng ở cấu hình guest trước đây. [Bằng chứng và trạng thái ảnh]({{< relref "/5-Workshop/5.7-Baseline-and-evidence/" >}}).
+Workshop nay có phần mở rộng Cognito/Customers/Business, đăng nhập chung, phân quyền, giỏ/voucher và monitoring thật. Thực hiện [5.3.10]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}) cùng các mục “Cấu hình mở rộng bắt buộc” trong từng trang dịch vụ. Không dừng ở cấu hình guest trước đây.
