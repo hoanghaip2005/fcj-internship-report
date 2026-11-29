@@ -1,12 +1,12 @@
 {
-  "status": "PRICING_CALCULATOR_WORKLOAD_READY",
+  "status": "PRICING_CALCULATOR_ESTIMATE_CREATED",
   "region": "us-east-1",
   "months": 1,
   "apiRequests": 10000,
   "orders": 1000,
   "lambdaMemoryMB": 256,
   "lambdaAverageDurationMs": 200,
-  "lambdaInvocationCount": "MEASURE_API_WORKER_AND_RETRIES",
+  "lambdaInvocationCount": 11000,
   "frontendStorageGB": 0.1,
   "cdnTransferGB": 1,
   "cloudWatchIngestGB": 0.5,
@@ -14,13 +14,21 @@
   "standardAlarms": 3,
   "snsEmails": 100,
   "dynamodbMode": "on-demand",
-  "dynamodbReadWriteUnits": "CALCULATE_FROM_REQUESTS_AND_TRANSACTIONS",
-  "sqsApiCalls": "INCLUDE_SEND_RECEIVE_DELETE_AND_EMPTY_POLLING",
+  "dynamodbReadWriteUnits": {
+    "writes": 11000,
+    "reads": 20000,
+    "itemSizeKB": 1,
+    "storageGB": 0.1
+  },
+  "sqsApiCalls": 140000,
   "cloudfrontInvalidations": "COUNT_ACTUAL_CHANGED_PATHS",
   "freeTier": "SHOW_BOTH_BEFORE_AND_AFTER_IF_ELIGIBLE",
-  "pricingCalculatorShareURL": null,
-  "estimatedUSD": "0.73_before_free_tier",
-  "estimatedUSDWithFreeTier": "0.00-0.48 depending on account eligibility",
-  "calculatedAt": "2026-11-28",
-  "notes": "Calculator inputs documented; AWS Pricing Calculator share URL must be generated after entering the same assumptions in the console."
+  "pricingCalculatorShareURL": "https://calculator.aws/#/estimate?id=929706ba9f5983af8953421381f1cd5e360af29a",
+  "estimatedUSD": 0.67,
+  "estimatedUSDWithFreeTier": "0.67 before account-specific Free Tier adjustments",
+  "calculatedAt": "2026-11-29",
+  "notes": "Estimate created in AWS Pricing Calculator. Public link expires after one year; AWS states actual fees vary and exclude taxes.",
+  "cloudFrontPlan": "1 Free flat-rate plan",
+  "snsPublishRequests": 1000000,
+  "calculatorFreeTier": "Lambda included; other service allowances follow Calculator defaults"
 }

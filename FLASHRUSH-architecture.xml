@@ -1,0 +1,170 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="flashrush" name="FLASHRUSH guest Console architecture">
+    <mxGraphModel dx="1900" dy="1100" grid="1" page="1" pageWidth="1900" pageHeight="1100">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="FLASHRUSH | Guest AWS Console workshop" style="text;html=1;fontSize=28;fontStyle=1;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="15" width="1750" height="50" />
+        </mxCell>
+        <mxCell id="scope" value="AWS account: workshop owner | Region: us-east-1 (CloudFront / IAM are global) | Namespace: flashrush-manual-*" style="text;html=1;fontSize=15;align=left;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="65" width="1750" height="28" />
+        </mxCell>
+        <mxCell id="user" value="Customer browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495e;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="cdn" value="Amazon CloudFront" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="260" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="cdnicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudfront;fillColor=#8C4FFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="336" y="248" width="48" height="48" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3&lt;br&gt;Private frontend bucket" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7AA116;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="260" y="100" width="200" height="100" />
+        </mxCell>
+        <mxCell id="s3icon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_storage_service_s3;fillColor=#7AA116;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="336" y="48" width="48" height="48" />
+        </mxCell>
+        <mxCell id="gateway" value="Amazon API Gateway&lt;br&gt;6 public HTTP routes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#8C4FFF;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="510" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="gatewayicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;fillColor=#8C4FFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="586" y="248" width="48" height="48" />
+        </mxCell>
+        <mxCell id="api" value="AWS Lambda API&lt;br&gt;app.api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#ED7100;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="apiicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="846" y="248" width="48" height="48" />
+        </mxCell>
+        <mxCell id="queue" value="Amazon SQS&lt;br&gt;Main orders queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="queueicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_queue_service_sqs;fillColor=#E7157B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1106" y="248" width="48" height="48" />
+        </mxCell>
+        <mxCell id="worker" value="AWS Lambda Worker&lt;br&gt;app.worker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#ED7100;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1290" y="300" width="200" height="100" />
+        </mxCell>
+        <mxCell id="workericon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;fillColor=#ED7100;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1366" y="248" width="48" height="48" />
+        </mxCell>
+        <mxCell id="dlq" value="Amazon SQS&lt;br&gt;Dead-letter queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="520" width="200" height="100" />
+        </mxCell>
+        <mxCell id="dlqicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_queue_service_sqs;fillColor=#E7157B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1106" y="468" width="48" height="48" />
+        </mxCell>
+        <mxCell id="products" value="Amazon DynamoDB&lt;br&gt;Products" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C925D1;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1570" y="160" width="200" height="100" />
+        </mxCell>
+        <mxCell id="productsicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#C925D1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1646" y="108" width="48" height="48" />
+        </mxCell>
+        <mxCell id="orders" value="Amazon DynamoDB&lt;br&gt;Orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C925D1;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1570" y="320" width="200" height="100" />
+        </mxCell>
+        <mxCell id="ordersicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#C925D1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1646" y="268" width="48" height="48" />
+        </mxCell>
+        <mxCell id="campaigns" value="Amazon DynamoDB&lt;br&gt;Campaigns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C925D1;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1570" y="480" width="200" height="100" />
+        </mxCell>
+        <mxCell id="campaignsicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;fillColor=#C925D1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1646" y="428" width="48" height="48" />
+        </mxCell>
+        <mxCell id="logs" value="Amazon CloudWatch&lt;br&gt;Logs / metrics / 3 alarms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="770" y="740" width="200" height="100" />
+        </mxCell>
+        <mxCell id="logsicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;fillColor=#E7157B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="846" y="688" width="48" height="48" />
+        </mxCell>
+        <mxCell id="sns" value="Amazon SNS&lt;br&gt;Alerts topic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E7157B;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1030" y="740" width="200" height="100" />
+        </mxCell>
+        <mxCell id="snsicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.simple_notification_service_sns;fillColor=#E7157B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1106" y="688" width="48" height="48" />
+        </mxCell>
+        <mxCell id="email" value="Confirmed email&lt;br&gt;subscriber" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34495e;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1290" y="740" width="200" height="100" />
+        </mxCell>
+        <mxCell id="iam" value="AWS IAM&lt;br&gt;Separate API / Worker roles" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DD344C;strokeWidth=2;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="510" y="100" width="200" height="100" />
+        </mxCell>
+        <mxCell id="iamicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.identity_and_access_management_iam;fillColor=#DD344C;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="586" y="48" width="48" height="48" />
+        </mxCell>
+        <mxCell id="edge0" value="1. HTTPS website" edge="1" parent="1" source="user" target="cdn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge1" value="2. OAC / GetObject" edge="1" parent="1" source="cdn" target="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge2" value="3. HTTPS requests / token polling" edge="1" parent="1" source="user" target="gateway" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge3" value="4. Lambda integration" edge="1" parent="1" source="gateway" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge4" value="5. PENDING / lookup / replay" edge="1" parent="1" source="api" target="orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge5" value="6. SendMessage" edge="1" parent="1" source="api" target="queue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge6" value="7. Event source mapping" edge="1" parent="1" source="queue" target="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge7" value="8. Conditional stock update" edge="1" parent="1" source="worker" target="products" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge8" value="8. Terminal state / transaction" edge="1" parent="1" source="worker" target="orders" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge9" value="Read catalog" edge="1" parent="1" source="api" target="products" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge10" value="Validate campaign" edge="1" parent="1" source="api" target="campaigns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge11" value="Validate campaign" edge="1" parent="1" source="worker" target="campaigns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge12" value="Failed receives / maxReceiveCount=5" edge="1" parent="1" source="queue" target="dlq" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge13" value="Execution logs / Errors" edge="1" parent="1" source="worker" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#777777;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge14" value="Execution logs" edge="1" parent="1" source="api" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#777777;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge15" value="Access logs" edge="1" parent="1" source="gateway" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#777777;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge16" value="Queue age" edge="1" parent="1" source="queue" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#777777;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge17" value="Visible messages" edge="1" parent="1" source="dlq" target="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#777777;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge18" value="9. Alarm action" edge="1" parent="1" source="logs" target="sns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge19" value="10. Email notification" edge="1" parent="1" source="sns" target="email" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge20" value="Execution role" edge="1" parent="1" source="iam" target="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#DD344C;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge21" value="Execution role" edge="1" parent="1" source="iam" target="worker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;fontSize=12;labelBackgroundColor=#FFFFFF;dashed=1;strokeColor=#DD344C;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="notes" value="Runtime: POST acceptance is not purchase confirmation. Reuse the same idempotency key for retries; GET order requires X-Order-Token.&lt;br&gt;Worker uses partial batch response; DLQ does not change Orders to FAILED. Intake write and SQS send are separate operations.&lt;br&gt;CloudFront serves S3 only; the browser calls API Gateway directly. No Cognito, payments, shipping, VPC/NAT or admin deployment in this guest track." style="text;html=1;fontSize=15;align=left;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="940" width="1750" height="110" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

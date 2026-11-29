@@ -94,7 +94,7 @@ Workshop work is planned across **weeks 8–10**. This is an expected allocation
 
 One lab environment for **one month**, up to **10,000 API requests**, **1,000 order requests**, a **100 MB** frontend, about **1 GB** website transfer, up to **0.5 GB** logs, **3 standard alarms** and up to **100 alert emails**. Lambda uses **256 MB** and averages **200 ms/invocation**; retries are bounded and monitored. No EC2, NAT Gateway, custom domain or other paid service outside this table is assumed.
 
-The table below uses the same workload inputs intended for AWS Pricing Calculator; it is not an invoice. The reference estimate is approximately **USD 0.73/month before Free Tier** and **USD 0.00–0.48/month after Free Tier**, depending on account eligibility. Enter the inputs again, save the share URL and verify current prices before accepting COST.
+The table below documents the workload inputs for AWS Pricing Calculator. A reference estimate is now available at **USD 0.67/month before account-specific Free Tier adjustments and excluding tax**: [open estimate](https://calculator.aws/#/estimate?id=929706ba9f5983af8953421381f1cd5e360af29a).
 
 | Service | Planning basis | USD/month allocation |
 |---|---|---:|

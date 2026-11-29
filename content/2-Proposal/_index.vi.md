@@ -94,7 +94,7 @@ Kế hoạch Workshop tập trung trong **tuần 8–10** của lộ trình th�
 
 Một môi trường lab, tối đa **1 tháng**, khoảng **10.000 API request**, **1.000 yêu cầu đặt hàng**, frontend khoảng **100 MB**, truyền dữ liệu website khoảng **1 GB**, logs tối đa **0,5 GB**, **3 alarm tiêu chuẩn** và tối đa **100 email cảnh báo**. Lambda dự kiến **256 MB**, trung bình **200 ms/lần gọi**; lượng thử lại được theo dõi và giới hạn. Không dùng EC2, NAT Gateway, tên miền riêng hoặc dịch vụ trả phí ngoài danh sách.
 
-Bảng dưới đây là **kết quả ước tính theo cùng bộ đầu vào dùng cho AWS Pricing Calculator**, chưa phải hóa đơn. Mức tham chiếu trước Free Tier khoảng **0,73 USD/tháng**; sau Free Tier có thể khoảng **0,00–0,48 USD/tháng** tùy điều kiện tài khoản. Cần nhập lại bộ đầu vào, lưu share URL và đối chiếu giá hiện hành trước khi nghiệm thu COST.
+Bảng dưới đây là **bộ giả định đầu vào cho AWS Pricing Calculator**, chưa phải báo giá hoặc hóa đơn. AWS Pricing Calculator đã tạo estimate tham chiếu **0,67 USD/tháng trước điều chỉnh Free Tier và chưa gồm thuế**: [mở estimate](https://calculator.aws/#/estimate?id=929706ba9f5983af8953421381f1cd5e360af29a).
 
 | Dịch vụ | Cơ sở dự toán | Phân bổ USD/tháng |
 |---|---|---:|
