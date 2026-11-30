@@ -9,7 +9,7 @@ Trong suốt quá trình tham gia chương trình thực tập **Workforce Bootc
 
 ---
 
-### [Event 1 Buildrathon Kickoff: Code the Future with CMC Global](4.1-Event1/)
+### [Event 1 Buildrathon Kickoff: Code the Future with CMC Global](4.1-event1/)
 
 **Thời gian:** 26/09/2026, 09:00–12:00 (giờ Việt Nam).
 
@@ -19,7 +19,7 @@ Trong suốt quá trình tham gia chương trình thực tập **Workforce Bootc
 
 ---
 
-### [Event 2 AWS Cloud and AI Day Hanoi](4.2-Event2/)
+### [Event 2 AWS Cloud and AI Day Hanoi](4.2-event2/)
 
 **Thời gian:** 29/09/2026, 07:30–17:00.
 
@@ -29,7 +29,7 @@ Trong suốt quá trình tham gia chương trình thực tập **Workforce Bootc
 
 ---
 
-### [Event 3 AWS for Software & Financial Services Companies Day](4.3-Event3/)
+### [Event 3 AWS for Software & Financial Services Companies Day](4.3-event3/)
 &emsp;**Tên sự kiện:** AWS for Software & Financial Services Companies Day
 
 &emsp;**Thời gian:** 08/10/2026, 09:00–18:00 (UTC+7)
@@ -42,7 +42,7 @@ Trong suốt quá trình tham gia chương trình thực tập **Workforce Bootc
 
 ---
 
-### [Event 4 Fireside Chat with Dr. Werner](4.4-Event4/)
+### [Event 4 Fireside Chat with Dr. Werner](4.4-event4/)
 
 **Thời gian:** 02/10/2026, 08:30–12:00.
 

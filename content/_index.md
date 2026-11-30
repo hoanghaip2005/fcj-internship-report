@@ -27,16 +27,16 @@ chapter: false
 
 &emsp; **Internship Position:** Cloud AI Intern
 
-&emsp; **Internship Duration:** From 12/08/2026 to 12/12/2026
+&emsp; **Internship Duration:** From 21/09/2026 to 21/12/2026
 
 ![Your profile picture](/images/avatar.png)
 
 ### Report Content
 
-1.  [Worklog](1-Worklog/)
-2.  [Proposal](2-Proposal/)
-3.  [BlogsPosted](3-BlogsPosted/)
-4.  [Events Participated](4-EventParticipated/)
-5.  [Workshop](5-Workshop/)
-6.  [Self-evaluation](6-Self-evaluation/)
-7.  [Sharing and Feedback](7-Feedback/)
+1.  [Worklog](1-worklog/)
+2.  [Proposal](2-proposal/)
+3.  [BlogsPosted](3-blogsposted/)
+4.  [Events Participated](4-eventparticipated/)
+5.  [Workshop](5-workshop/)
+6.  [Self-evaluation](6-self-evaluation/)
+7.  [Sharing and Feedback](7-feedback/)
