@@ -1,0 +1,8 @@
+{{- $url := .Destination -}}
+{{- if and (hasPrefix $url "/") (not (hasPrefix $url "//")) -}}
+  {{- $basePath := (urls.Parse site.BaseURL).Path -}}
+  {{- if not (hasPrefix $url $basePath) -}}
+    {{- $url = strings.TrimPrefix "/" $url | relURL -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $url | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
