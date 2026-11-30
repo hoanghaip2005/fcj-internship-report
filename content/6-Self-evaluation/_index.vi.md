@@ -19,11 +19,9 @@ Em là **Phạm Hoàng Hải, MSSV 2302700162, lớp IT2307V**, vị trí thực
 
 Qua lộ trình Cloud Journey, em từng bước hệ thống hóa kiến thức về IAM, mạng, máy chủ, lưu trữ, cơ sở dữ liệu và kiến trúc ứng dụng. Em hiểu rõ hơn rằng lựa chọn dịch vụ cần xuất phát từ yêu cầu về bảo mật, khả năng mở rộng, vận hành và chi phí thay vì chỉ dựa vào tính năng riêng lẻ.
 
-Việc phân tích DropIt và đề xuất kiến trúc AWS cho FitJoy giúp em liên hệ kiến thức với ứng dụng cụ thể. Với FitJoy, kết quả hiện tại là phương án kiến trúc và tiêu chí đánh giá; em chưa xem đây là một hệ thống đã triển khai trên AWS.
-
 ### 2.2. Tổng hợp và trình bày kiến thức kỹ thuật
 
-Năm bài blog về **Karpenter và Amazon EKS**, **Amazon S3 Express One Zone**, **Amazon Cognito**, **SQS/Lambda** và **idempotency với DynamoDB** giúp em rèn luyện cách tìm hiểu dịch vụ, phân tích luồng hoạt động, trình bày trường hợp sử dụng và nhận diện giới hạn. Em cũng nhận thấy một bài viết kỹ thuật cần giải thích điều kiện áp dụng, không chỉ liệt kê ưu điểm.
+Ba bài blog về **Karpenter và Amazon EKS**, **Amazon S3 Express One Zone** và **Amazon Cognito** giúp em rèn luyện cách tìm hiểu dịch vụ, phân tích luồng hoạt động, trình bày trường hợp sử dụng và nhận diện giới hạn. Em cũng nhận thấy một bài viết kỹ thuật cần giải thích điều kiện áp dụng, không chỉ liệt kê ưu điểm.
 
 Bốn bài thu hoạch sự kiện giúp em tổng hợp các chủ đề Cloud, Generative AI, Agentic AI, dữ liệu và phát triển phần mềm. Giá trị học tập nằm ở việc liên hệ nội dung được chia sẻ với câu hỏi kỹ thuật của bản thân; các hướng ứng dụng sau sự kiện vẫn cần được kiểm chứng bằng thực hành.
 
@@ -57,7 +55,7 @@ Các bài thực hành bổ sung đã kiểm chứng versioning S3, cập nhật
 | Tiêu chí | Tự đánh giá | Nhận xét |
 |---|---|---|
 | Kiến thức chuyên môn | Tốt | Em hệ thống hóa kiến thức IAM, mạng, lưu trữ, cơ sở dữ liệu và Serverless; vận dụng để phân tích kiến trúc FLASHRUSH và viết hướng dẫn cấu hình từng dịch vụ. Em cần tiếp tục kiểm thử các tình huống lỗi để củng cố chiều sâu thực hành. |
-| Khả năng tự học & nghiên cứu | Tốt | Em chủ động tìm hiểu tài liệu AWS, tổng hợp năm bài blog về Karpenter/EKS, S3 Express One Zone, Cognito, SQS/Lambda và idempotency với DynamoDB; liên hệ kiến thức với bài toán sử dụng, điều kiện áp dụng và giới hạn của dịch vụ. |
+| Khả năng tự học & nghiên cứu | Tốt | Em chủ động tìm hiểu tài liệu AWS, tổng hợp ba bài blog về Karpenter/EKS, S3 Express One Zone và Cognito; liên hệ kiến thức với bài toán sử dụng, điều kiện áp dụng và giới hạn của dịch vụ. |
 | Tính chủ động trong công việc | Tốt | Em chủ động rà soát nội dung mẫu, bổ sung nhật ký, sắp xếp ảnh minh chứng theo thao tác và ghi nhận những cấu hình cần xác thực để hoàn thiện Workshop. |
 | Kỷ luật & tuân thủ quy định | Khá | Em có ý thức tuân thủ quy trình và phạm vi công việc. Việc cập nhật nhật ký, lưu bằng chứng và đồng bộ tài liệu còn cần thực hiện đều đặn hơn; em sẽ kiểm tra tiến độ và hồ sơ sau mỗi tuần. |
 | Kỹ năng giao tiếp | Tốt | Em rèn luyện cách trình bày kiến trúc, viết bài thu hoạch và mô tả vấn đề kỹ thuật qua mục tiêu, thao tác, kết quả quan sát. Em tiếp tục cải thiện cách diễn đạt ngắn gọn để người đọc dễ thực hiện theo. |

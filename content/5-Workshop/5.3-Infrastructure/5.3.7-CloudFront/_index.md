@@ -18,7 +18,7 @@ function handler(event) {
 }
 ```
 
-Rewrite only application paths. A missing .js/image object must remain a 403/404, not HTML 200. Rewriting account/admin paths does not provision their APIs or authorize them. Guest acceptance uses home/product/checkout/orders only.
+Rewrite only application paths. A missing .js/image object must remain a 403/404, not HTML 200. Rewriting account/admin paths does not provision their APIs or authorize them. Validate guest routes and /auth, /cart/checkout, /account/orders and /admin; verify permissions separately from SPA delivery.
 
 Update API CORS with your exact HTTPS origin and rebuild/upload as in 5.4. Invalidate /* after replacement and wait Completed. Test home, refresh product and /orders, missing asset failure and private S3 denial. Disable/delete distribution only during authorized cleanup.
 
@@ -144,9 +144,9 @@ These shared images document the original manual exercise. Settings before Save 
 *Figure 29. Historical Console evidence; verify the saved configuration against the steps above.*
 
 
-## Required full-project configuration — 28 November 2026
+## Full-project configuration
 
-Earlier guest screenshots/steps on this page are the foundation only. A full-feature rebuild must apply the configuration below and [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}). Do not mix the reference lab pool/client/tables with another manual deployment.
+Use the complete configuration on this page together with [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}). Do not mix the reference lab pool/client/tables with another manual deployment.
 
 
 SPA rewrite must cover /auth, /staff/login, /cart, /cart/checkout, /account/* and /admin/* in addition to products/orders/checkout. Publish LIVE and associate Viewer request; saving alone is insufficient. Keep missing assets as errors. /staff/login now redirects in React to /auth?next=/admin, with no separate admin login view.

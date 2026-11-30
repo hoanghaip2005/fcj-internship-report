@@ -378,7 +378,7 @@ flashrush-manual-worker
 | Namespace | AWS/Lambda |
 | Metric | Errors |
 | Dimension | FunctionName=flashrush-manual-worker |
-| Statistic | Maximum |
+| Statistic | Sum |
 | Period | 1 minute |
 | Threshold | Greater/Equal 1 |
 | Evaluation periods | 1 |
@@ -391,7 +391,7 @@ flashrush-manual-worker
 
 *Hình 5.3.9.27. Worker Errors với notBreaching.*
 
-Ảnh Edit alarm của Worker Errors cho thấy đúng function và metric, Maximum, 1 minute, ngưỡng ≥ 1, 1 out of 1 và Treat missing data as good (not breaching threshold).
+Ảnh Edit alarm bên trên dùng Maximum. Khi làm theo hướng dẫn hiện tại, chọn Sum như bảng ở Bước 7 để đếm tổng số lỗi thực thi Lambda trong mỗi phút; giữ ngưỡng ≥ 1, 1 out of 1 và notBreaching. Lỗi từng message được Worker trả về qua partial batch response có thể không làm metric Errors tăng; cần theo dõi thêm logs, Queue Age và DLQ.
 
 **Bước 8.** Chọn Notification khi trạng thái chuyển sang In alarm.
 
@@ -470,7 +470,7 @@ ApproximateAgeOfOldestMessage
 | Missing data | notBreaching |
 | SNS Topic | flashrush-manual-alerts |
 
-Ngưỡng 300 được tính bằng giây, tương đương 5 phút.
+Ngưỡng 300 được tính bằng giây, tương đương 5 phút. Đây là ngưỡng theo dõi cho lab, cho phép hàng đợi có thời gian xử lý các đợt tăng tải ngắn; period vẫn là 1 phút. Khi vận hành thực tế, điều chỉnh ngưỡng theo thời gian chờ đơn hàng mà ứng dụng chấp nhận.
 
 Khi metric tuổi message cũ nhất đạt hoặc vượt 300 giây và đáp ứng điều kiện đánh giá, Alarm sẽ chuyển sang trạng thái cảnh báo.
 
@@ -534,7 +534,7 @@ INSUFFICIENT_DATA: Chưa có đủ dữ liệu để xác định trạng thái.
 
 Cập nhật alarm đã có: kiểm tra flashrush-manual-dlqalarm và flashrush-manual-workererroralarm. Nếu giá trị còn là missing, chọn Actions → Edit → Additional configuration → Missing data treatment → Treat missing data as good (not breaching threshold). Đi tiếp qua các màn hình, giữ action In alarm → flashrush-manual-alerts rồi chọn Update alarm.
 
-Mở lại chi tiết từng alarm đã cập nhật và chụp metric, dimension, threshold, missing data và SNS action. DLQ dùng AWS/SQS, ApproximateNumberOfMessagesVisible, QueueName=flashrush-manual-dlq, ≥ 1. Worker dùng AWS/Lambda, Errors, FunctionName=flashrush-manual-worker, ≥ 1. Giữ Maximum, 1 minute và 1/1 cho cả hai.
+Mở lại chi tiết từng alarm đã cập nhật và chụp metric, dimension, threshold, missing data và SNS action. DLQ dùng AWS/SQS, ApproximateNumberOfMessagesVisible, QueueName=flashrush-manual-dlq, ≥ 1. Worker dùng AWS/Lambda, Errors, FunctionName=flashrush-manual-worker, ≥ 1. DLQ dùng Maximum; Worker Errors dùng Sum. Cả hai giữ period 1 minute và datapoints to alarm 1/1.
 
 Sau khi frontend hoạt động và nhóm thống nhất kịch bản, đối chiếu Alarm History với email của cùng lần thử. Email từ Publish trực tiếp ở mục SNS xác nhận riêng đường gửi từ topic đến hộp thư.
 

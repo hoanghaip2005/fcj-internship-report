@@ -13,8 +13,12 @@ CloudWatch → Alarms → Create alarm → Select metric; configure each saved a
 | Alarm | Namespace/metric | Dimension | Statistic/period | Condition |
 |---|---|---|---|---|
 | flashrush-manual-dlqalarm | AWS/SQS ApproximateNumberOfMessagesVisible | QueueName=flashrush-manual-dlq | Maximum / 60s | >=1, 1 of 1 |
-| flashrush-manual-queueagealarm | AWS/SQS ApproximateAgeOfOldestMessage | QueueName=flashrush-manual-orders | Maximum / 60s | >=60s, 1 of 1 |
+| flashrush-manual-queueagealarm | AWS/SQS ApproximateAgeOfOldestMessage | QueueName=flashrush-manual-orders | Maximum / 60s | >=300s, 1 of 1 |
 | flashrush-manual-workererroralarm | AWS/Lambda Errors | FunctionName=flashrush-manual-worker | Sum / 60s | >=1, 1 of 1 |
+
+Worker Errors uses Sum to count Lambda execution errors within each one-minute period. Figure 27 shows an earlier Maximum setting; use Sum from the table when configuring the alarm. Per-message failures returned through partial batch responses may not increase Lambda Errors, so also check logs, Queue Age and the DLQ.
+
+The Queue Age threshold is 300 seconds (five minutes), with a one-minute period. This lab threshold allows time to process short bursts; adjust it for production based on the order wait time the application can accept.
 
 Treat missing data as notBreaching for these lab alarms; a missing datapoint is not a measured zero. Verify correct dimensions, actions enabled and saved threshold settings. A chart without data does not prove no errors. Use actual timestamps when reading metrics and allow SQS/CloudWatch evaluation delay.
 
@@ -180,6 +184,28 @@ These shared images document the original manual exercise. Settings before Save 
 ![Historical Console evidence 39](/images/5-Workshop/FLASHRUSH/evidence/5.3.9-CloudWatch/image-41.png)
 
 *Figure 39. Historical Console evidence; verify the saved configuration against the steps above.*
+
+## Troubleshooting
+
+### The log group is missing
+
+Check the account, Region and expected log group name. Lambda may not have been invoked yet, or its execution role may lack permission to write logs. Run an appropriate test event in the workshop environment and verify the role's CloudWatch Logs permissions.
+
+### The metric does not appear
+
+Lambda or SQS may not have produced metric data yet. Generate valid activity on the intended resource, check the time range and refresh the metric list. Select the correct function or queue dimension; do not substitute another resource's metric.
+
+### The alarm stays in INSUFFICIENT_DATA
+
+CloudWatch may not have enough datapoints to evaluate the alarm. Check the metric, evaluation period and missing-data setting. Use notBreaching for the lab alarms as specified above; missing data does not establish that the application is healthy.
+
+### The alarm does not send email
+
+Check that alarm actions are enabled and the In alarm action points to the intended SNS topic. Verify the topic's access policy permits CloudWatch to publish and the email subscription is confirmed. Inspect Alarm History for action failures, then check the recipient's inbox and Spam/Junk folder.
+
+### Worker messages retry, but Lambda Errors does not increase
+
+With partial batch responses, the Worker can return failed message identifiers while the Lambda invocation itself succeeds. Those message failures may not increase the Lambda Errors metric, even when the alarm uses Sum. Inspect Worker logs, queue age, the DLQ and Lambda throttles to understand the retries. An Errors value of zero does not prove that every message was processed successfully.
 
 ### Cognito mapping
 

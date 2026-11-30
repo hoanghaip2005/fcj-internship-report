@@ -16,6 +16,8 @@ Các event dưới đây gọi trực tiếp Lambda, kiểm tra Lambda → SQS �
 
 ### 5.5.1.1 Tạo một đơn
 
+Dùng manual-sku-001 có stock ban đầu là 10, thuộc productIds của chiến dịch đang hiệu lực với maxQtyPerOrder=1.
+
 1. Lambda → flashrush-manual-api → **Test** → Create new event.
 
 2. Tên CreateOrderManual; chọn Private nếu có lựa chọn chia sẻ.
@@ -82,7 +84,7 @@ Save → Test: kỳ vọng 200 và status cuối. Xóa header x-order-token rồ
 
 4. Khôi phục event gốc. Muốn ý định mua mới, dùng UUIDv4 khác.
 
-**Điểm kiểm tra:** đọc sản phẩm, gửi queue, xử lý tồn kho và retry đều hoạt động trước khi dựng website.
+Kiểm tra việc đọc sản phẩm, gửi queue, xử lý tồn kho và retry trước khi chuyển sang kiểm thử bằng trình duyệt.
 
 ## 5.5.2 Kiểm thử toàn hệ thống bằng trình duyệt
 
@@ -104,11 +106,11 @@ Save → Test: kỳ vọng 200 và status cuối. Xóa header x-order-token rồ
 
 ### 5.5.2.2 Hiểu tồn kho bằng ba ý định mua
 
-1. DynamoDB Products → Create item theo mẫu mục 5.3.1.3, đổi productId thành manual-stock-two-001, stock và initialStock thành 2, saleEndsAt trong tương lai.
+1. DynamoDB Products → Create item theo mục 5.3.1, đổi productId thành manual-stock-two-001, stock và initialStock thành 2, saleEndsAt trong tương lai. Thêm sản phẩm này vào productIds của chiến dịch đang hiệu lực với maxQtyPerOrder=1.
 
 2. Lambda API → Test, tạo ba event POST theo mục 5.5.1.1, cùng productId mới, ba keys khác nhau trong bảng.
 
-3. Test lần lượt ba event; lưu ba orderId; chờ Worker xử lý.
+3. Test lần lượt ba event; lưu từng orderId được trả về và chờ Worker xử lý.
 
 4. DynamoDB: kỳ vọng hai CONFIRMED, stock=0; ý định thứ ba có thể bị từ chối 409 ngay khi intake hoặc được nhận rồi OUT_OF_STOCK ở Worker. Không bắt buộc cả ba request trả 202.
 
@@ -200,7 +202,7 @@ Thực hiện trên bộ manual riêng khi các đơn bình thường đã xử 
 
 12. Ghi riêng kết quả SNS action và nhận thư.
 
-Nếu chỉ dùng SNS Publish message ở mục 5.3.8.3, đó chỉ kiểm tra SNS → email; không thay thế bài metric alarm này.
+SNS Publish message ở mục 5.3.8 chỉ kiểm tra đường SNS → email. Để kiểm tra cảnh báo từ metric, thực hiện các bước trong phần này.
 
 ## 5.5.4 Xử lý lỗi trên Console
 
@@ -227,7 +229,7 @@ Kiểm tra theo lớp: Lambda Test → GET HTTP → website. Không sửa nhiề
 
 ## 5.5.5 Checklist nghiệm thu demo
 
-- [ ] DynamoDB: ba bảng ACTIVE, partition keys đúng, stock kiểu Number.
+- [ ] DynamoDB: năm bảng ACTIVE, partition keys đúng, stock kiểu Number.
 
 - [ ] SQS: Standard, DLQ, visibility 90 giây, maxReceiveCount=5.
 
@@ -235,7 +237,7 @@ Kiểm tra theo lớp: Lambda Test → GET HTTP → website. Không sửa nhiề
 
 - [ ] Lambda: đủ năm module đã Deploy, handlers đúng, mapping Enabled và partial failures bật.
 
-- [ ] API Gateway: sáu public routes, payload 2.0, CORS đúng.
+- [ ] API Gateway: đủ public/protected routes, JWT authorizer/scope, payload 2.0 và CORS đúng.
 
 - [ ] S3: dist ở đúng gốc, bucket private, MIME đúng.
 
@@ -245,7 +247,11 @@ Kiểm tra theo lớp: Lambda Test → GET HTTP → website. Không sửa nhiề
 
 - [ ] CloudWatch: logs retention 7 ngày, ba alarms đúng dimensions.
 
-- [ ] Website gọi API manual, đơn terminal và tồn kho đúng.
+- [ ] Cognito client/issuer đồng nhất; Customers có sort key recordId; Lambda đủ biến bảng/Cognito/monitoring.
+
+- [ ] Login/logout, ownership và customer/warehouse/owner RBAC đã kiểm tra độc lập.
+
+- [ ] Website gọi API manual; guest và authenticated checkout có trạng thái terminal và tồn kho đúng.
 
 - [ ] Retry và message trùng không giảm stock lần hai.
 
@@ -259,7 +265,7 @@ Kiểm tra theo lớp: Lambda Test → GET HTTP → website. Không sửa nhiề
 
 Ghi lại mã sản phẩm và số lượng tồn trước/sau, `orderId`, trạng thái cuối và thời gian UTC; không công khai giá trị Idempotency-Key/X-Order-Token của đơn thật.
 
-**Checkpoint:** Có ít nhất một đơn CONFIRMED, một bài test idempotency replay và một bài kiểm tra alert ghi nhận kết quả. Các bài nâng cao chỉ đánh dấu PASS nếu thực sự chạy và có bằng chứng.
+**Checkpoint guest:** Có ít nhất một đơn CONFIRMED, một bài test replay và một bài kiểm tra alert ghi nhận kết quả. Đây mới là một phần; chỉ kết luận nghiệm thu đầy đủ sau khi chạy các ca đăng nhập, checkout và phân quyền bên dưới, có bằng chứng thực tế.
 
 ## PENDING lâu và giới hạn bằng chứng
 
@@ -269,17 +275,17 @@ Ghi lại mã sản phẩm và số lượng tồn trước/sau, `orderId`, tr�
 4. Retry POST chỉ với key/payload gốc theo cơ chế API; hết giới hạn gửi cần người phụ trách điều tra. Bài manual không triển khai job reconciliation tự động.
 5. Chỉ đánh dấu PASS khi thu được kết quả thật. Bộ lab trước đây có bằng chứng 100 đơn (10 CONFIRMED, 90 OUT_OF_STOCK), chạy tối đa 10 workers phía client; không phải 100 request đồng thời và không chứng minh bộ manual mới.
 
-Mẫu ghi nhận: thời gian UTC, namespace/account/region, ca kiểm thử, stock trước/sau, orderId, HTTP/status, log xác nhận, PASS/FAIL/chưa chạy. Lưu riêng token; không đưa vào báo cáo công khai.
+Với mỗi ca, ghi thời gian UTC, namespace/account/region, commit hoặc artifact, stock trước/sau, orderId, HTTP/status, expected/actual, log xác nhận và PASS/FAIL/chưa chạy. Lưu riêng token; không đưa vào báo cáo công khai. Tách kết quả unit/Moto, lab tham chiếu và môi trường manual dựng lại.
 
 > Mỗi fixture mới phải được thêm vào productIds của chiến dịch đang hiệu lực, maxQtyPerOrder=1; chỉ tạo Products mà không có Campaigns sẽ bị từ chối. Bài test tuần tự không chứng minh tải đồng thời.
 
 
-## Cấu hình mở rộng bắt buộc — cập nhật 28/11/2026
+## Cấu hình bản đầy đủ
 
-Các ảnh/bước guest cũ trên trang này chỉ là nền tảng. Để dựng **đầy đủ project hiện tại**, áp dụng cấu hình bên dưới và [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}). Không dùng User Pool/client/bảng của lab cho bộ manual khác.
+Dùng cấu hình đầy đủ trên trang này cùng [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}). Không dùng User Pool/client/bảng của lab cho bộ manual khác.
 
 
-## Bổ sung nghiệm thu feature
+## Nghiệm thu tính năng đầy đủ bắt buộc
 
 Chỉ đọc trước: anonymous products/campaigns 200, protected `/me/profile` 401; JWT route/scope/CORS đúng. Test có login/logout làm thay đổi phiên xác thực, test mua làm thay đổi dữ liệu: dùng tài khoản/fixture được owner duyệt.
 

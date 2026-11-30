@@ -101,6 +101,28 @@ These shared images document the original manual exercise. Settings before Save 
 
 *Figure 21. Historical Console evidence; verify the saved configuration against the steps above.*
 
+## Troubleshooting
+
+### Amazon SNS does not appear in the service search
+
+Search for Simple Notification Service rather than Topics. Open the service, then select Topics in its navigation menu. Depending on the Console language, this menu item may appear as Sections or Rubriques.
+
+### The Edit button is missing
+
+Open the topic details page and look for the edit action near the top right. The screenshots may label it To modify instead of Edit.
+
+### InvalidParameter: Policy Error
+
+Check that the policy is valid JSON, including commas, ARNs and condition values. Keep the existing owner statements and add the CloudWatch statement to the policy's Statement array. Do not replace the whole policy with a single statement.
+
+### The subscription stays in Pending confirmation
+
+The recipient has not confirmed the subscription. Open the AWS Notifications email, follow its SubscribeURL confirmation link, then refresh the subscription in the Console. Check Spam/Junk if the email is missing. Keep the confirmation link private.
+
+### Publish succeeds, but no email arrives
+
+Check the subscription status, recipient address, Spam/Junk folder and the topic used for the test message. SNS accepting a Publish request does not confirm inbox delivery. Verify receipt in the intended mailbox.
+
 ### Cognito mapping
 
 SNS alarm subscription confirmation is separate from Cognito email verification. Confirming either email does not confirm the other or grant application roles.

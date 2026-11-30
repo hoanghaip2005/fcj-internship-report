@@ -4,57 +4,54 @@ weight: 1
 draft: false
 ---
 
-## Problem, audience and acceptance
+FLASHRUSH is a flash-sale application that handles concurrent order requests against limited inventory. This workshop walks through deploying the application with sign-in, a shopping cart, vouchers, and staff permissions.
 
-Students build an asynchronous purchase system for limited inventory. Goals: distinguish HTTP 202 from CONFIRMED, prevent duplicate stock decrements, observe retry/DLQ, keep S3 private and clean up only owned resources. A successful demonstration includes a confirmed purchase, replay of the same intent without another decrement, and rejected/terminal out-of-stock intent. A sequential test is not a concurrency benchmark.
+The full version uses ten AWS services and five DynamoDB tables in `us-east-1`, with the resource name prefix `flashrush-manual-`. Cognito and JWT handle authentication; the backend enforces role-based access control (RBAC). The guest version is kept as separate reference material.
 
-## Architecture and service choice
+## Goals
 
-Browser → CloudFront → private S3 serves the frontend. Browser → API Gateway → API Lambda stores PENDING and sends SQS. Worker reads the authoritative order and atomically updates stock and terminal status in DynamoDB. CloudWatch → SNS → confirmed email provides alerts. IAM separates API and Worker permissions.
+- Distinguish `202 Accepted` from a `CONFIRMED` checkout/order.
+- Protect stock with transactions and prevent replay from decrementing it again.
+- Verify login/logout, ownership, customer/warehouse/owner permissions and email alarms.
 
-SQS buffers bursts; Lambda scales without provisioned servers; DynamoDB conditional transactions protect stock; S3/OAC/CloudFront separate public HTTPS delivery from private storage. Logs, alarms and SNS make failures visible. No VPC/NAT is required for this public managed-service lab; avoid adding networking resources without a requirement.
+## Architecture and dependency order
 
-| Order | Service | Required resources |
+{{< architecture-figure lang="en" >}}
+
+*FLASHRUSH architecture with Cognito, JWT, five DynamoDB tables, authenticated checkout and role-based access control. See [5.5 Testing and monitoring]({{< relref "/5-Workshop/5.5-Testing-and-monitoring/" >}}) for test instructions and the [demo video](https://drive.google.com/file/d/1z2h2QY49NK0k1uhfzepWNxZrbwsTr-Vi/view?usp=sharing) for practical results.*
+
+| Phase | Services and resources | Dependencies |
 |---|---|---|
-| 1 | DynamoDB | Products, Orders, Campaigns |
-| 2 | SQS | Standard main queue, DLQ |
-| 3 | IAM | API and Worker execution roles |
-| 4 | Lambda | API, Worker, event source mapping |
-| 5 | API Gateway | Six public HTTP API routes |
-| 6 | S3 | Private frontend bucket |
-| 7 | CloudFront | Distribution, OAC, SPA rewrite |
-| 8 | SNS | Topic, confirmed subscription |
-| 9 | CloudWatch | Logs, metrics, alarms |
+| 1 | DynamoDB: Products, Orders, Campaigns, Customers, Business; SQS: main queue/DLQ; Cognito: User Pool/client/groups | Record names, ARNs, Pool ID and Client ID from the same environment |
+| 2 | CloudWatch log groups, then two IAM execution roles for API and Worker | Create log groups first, then scope permissions to the resources created |
+| 3 | Lambda: API, Worker and SQS mapping | Package all modules; configure tables, queue and Cognito |
+| 4 | API Gateway: public/protected routes, JWT authorizer, CORS | Use the manual environment's Lambda and Cognito |
+| 5 | Private S3; CloudFront/OAC/SPA rewrite | Build with API URL and Cognito; align CORS with the website origin |
+| 6 | SNS topic/email; CloudWatch metrics/alarms | Confirm subscription; verify alarm delivery to the actual inbox |
 
-The supplied architecture is a reference, not proof of deployment. The student must confirm authorship, editable design source, AWS official icons and mapping to this three-table baseline. An AI-generated figure must not be represented as the student's independently designed final architecture.
+The table lists resources in the order they need to be created. Complete steps 1–6 in [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}) before creating IAM roles and Lambda functions. Configure the JWT authorizer in step 9 only after creating the HTTP API in section 5.3.5. Use IDs/ARNs from the manual environment you are deploying.
 
-![Team-supplied reference architecture; validation pending](/images/5-Workshop/FLASHRUSH/flashrush-architecture-v1.1.png)
+## Data flow and permissions
 
-## Runtime boundaries
+1. The browser loads React through CloudFront; OAC reads private S3. The browser calls the HTTP API directly over HTTPS.
+2. Customers/staff sign in through Cognito at `/auth`. The JWT authorizer validates tokens on protected routes; the backend checks ownership and current groups.
+3. Customers stores profiles, carts, history and checkouts; Business stores vouchers/redemptions and stock-adjustment journals. Products/Orders/Campaigns store catalog, inventory, orders and campaign rules.
+4. The API quotes from server data, persists checkout/orders, then sends SQS. The Worker revalidates and uses transactions to protect stock, checkout/order state and redemption.
+5. Guests retain six public product/campaign/order routes; guest order lookup requires `X-Order-Token`. Authenticated checkout uses `/me/*`; `/admin/*` requires JWT and RBAC.
+6. CloudWatch collects logs/metrics; alarms publish to SNS for confirmed email recipients. The Monitoring API reads CloudWatch for owner/manager only. Inventory permits owner/manager/warehouse; staff management permits owner only.
 
-Backend quantity validation allows integers 1–100, then checks campaign maxQtyPerOrder; use a limit of 1 for this lab. Server-side sale checks apply. The full source includes real admin/CloudWatch/Cognito features, but they are outside this guest deployment. Do not call those features mock globally. No payment or shipping is performed.
+When many order requests arrive at once, SQS holds them in a queue for the Worker to process. Lambda runs the application code without requiring the person deploying it to manage servers. DynamoDB checks conditions before writing data and uses transactions to update related records together, protecting inventory and order state.
 
-An intake ACK is not fulfillment. Queue delivery may repeat. Technical failures retry with partial batch failures; DLQ does not set order FAILED. Intake write and SQS send are separate operations, so inspect PENDING and enqueue state rather than editing orders manually.
+Cognito manages accounts and sign-in. JWT lets the API verify who sent a request, while role-based access control (RBAC) determines what that person can do. S3 stores the frontend files, and CloudFront serves them over HTTPS. Origin Access Control (OAC) lets CloudFront read files from the private S3 bucket without making the bucket publicly accessible.
 
+This design requires no EC2 servers, Cognito Identity Pool, browser flow for obtaining AWS credentials through STS, or NAT Gateway.
 
-## Historical Console screenshots
+## FLASHRUSH demo video
 
-These shared images document the original manual exercise. Settings before Save and older three-variable/two-table/four-route layouts are not the current target; compare the service configuration tables. Screenshots do not prove the new baseline has been executed.
+[Watch the demo video on Google Drive](https://drive.google.com/file/d/1z2h2QY49NK0k1uhfzepWNxZrbwsTr-Vi/view?usp=sharing).
 
-![Historical Console evidence 1](/images/5-Workshop/FLASHRUSH/flashrush-architecture-v1.1.png)
+## Source and mapping
 
-*Figure 1. Historical Console evidence; verify the saved configuration against the steps above.*
+Full baseline: `a870b73bc225454d43b4394f975c00b210c8b50f`. Do not substitute main or mix it with guest baseline `d6b3b2568bb2d9bea05d03391c9c7cb624f75f19`.
 
-
-## Required full-project configuration — 28 November 2026
-
-Earlier guest screenshots/steps on this page are the foundation only. A full-feature rebuild must apply the configuration below and [5.3.10 Cognito]({{< relref "/5-Workshop/5.3-Infrastructure/5.3.10-Cognito/" >}}). Do not mix the reference lab pool/client/tables with another manual deployment.
-
-
-The full project uses ten services: the nine serverless services plus Cognito. Five DynamoDB tables are Products, Orders, Campaigns, Customers (userId+recordId) and Business (id). Cognito authenticates customers/staff; Gateway JWT and backend RBAC enforce access. Customers stores profile/cart/history; Business stores vouchers/redemption and stock adjustments. Worker transactions protect stock, checkout state and redemption. Client-supplied role fields never grant access.
-
-The student must update the older two-table/guest architecture with Cognito/JWT/Customers/Business; a generated replacement image is not setup evidence.
-
-### Cognito mapping
-
-Full project: 10 services, five tables, User Pool JWT; no Identity Pool/STS is required. Guest track remains a separate scope.
+- [Full source](https://github.com/kinnynee/FLASHRUSH-Serverless-Flash-Sale/tree/a870b73bc225454d43b4394f975c00b210c8b50f/FLASHRUSH-Serverless-Flash-Sale).

@@ -1,0 +1,9 @@
+{{- $alt := "FLASHRUSH full architecture: Cognito, JWT/RBAC, five DynamoDB tables and authenticated checkout" -}}
+{{- if eq (.Get "lang") "vi" -}}
+  {{- $alt = "Kiến trúc FLASHRUSH đầy đủ: Cognito, JWT/RBAC, năm bảng DynamoDB và checkout đăng nhập" -}}
+{{- end -}}
+<figure>
+  <a href="{{ "images/5-Workshop/FLASHRUSH/flashrush-architecture-full.png" | relURL }}" target="_blank" rel="noopener">
+    <img src="{{ "images/5-Workshop/FLASHRUSH/flashrush-architecture-full.png" | relURL }}" alt="{{ $alt }}" loading="lazy">
+  </a>
+</figure>

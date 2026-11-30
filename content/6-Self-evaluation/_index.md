@@ -19,11 +19,9 @@ This personal assessment does not replace the supervisor's evaluation or confirm
 
 Through Cloud Journey, I have organized my understanding of IAM, networking, compute, storage, databases and application architecture. Service selection should follow security, scalability, operations and cost requirements rather than isolated features.
 
-Analyzing DropIt and proposing an AWS architecture for FitJoy connected the concepts to applications. FitJoy currently contributes an architecture proposal and evaluation criteria; it is not recorded as an AWS deployment.
-
 ### 2.2. Technical synthesis and communication
 
-Five blogs about **Karpenter and Amazon EKS**, **Amazon S3 Express One Zone**, **Amazon Cognito**, **SQS/Lambda** and **DynamoDB idempotency** helped me investigate services, explain workflows, describe use cases and identify limitations. A technical article should explain applicability rather than only list benefits.
+Three blogs about **Karpenter and Amazon EKS**, **Amazon S3 Express One Zone** and **Amazon Cognito** helped me investigate services, explain workflows, describe use cases and identify limitations. A technical article should explain applicability rather than only list benefits.
 
 Four event reflections helped me synthesize Cloud, Generative AI, Agentic AI, data and software development topics. Their learning value comes from connecting shared ideas to my own technical questions; proposed applications still need practical verification.
 
@@ -57,7 +55,7 @@ Supplemental exercises verified S3 versioning, conditional DynamoDB stock update
 | Criterion | Rating | Comment |
 |---|---|---|
 | Professional knowledge | Good | I organized IAM, networking, storage, database and Serverless knowledge and applied it to FLASHRUSH analysis and service instructions. Further failure-case testing will deepen practical understanding. |
-| Self-learning and research | Good | I independently consulted AWS documentation and prepared five blogs on Karpenter/EKS, S3 Express One Zone, Cognito, SQS/Lambda and DynamoDB idempotency, relating each service to use cases, prerequisites and limitations. |
+| Self-learning and research | Good | I independently consulted AWS documentation and prepared three blogs on Karpenter/EKS, S3 Express One Zone and Cognito, relating each service to use cases, prerequisites and limitations. |
 | Initiative | Good | I reviewed template content, expanded the worklog, organized screenshots by operation and identified configurations requiring verification. |
 | Discipline and compliance | Fair | I recognize the need to follow processes and work scope. Journal updates, evidence storage and document synchronization need more consistency; I will review progress and records each week. |
 | Communication | Good | I practiced architecture explanations, event reflections and technical issue descriptions through goals, steps and observed results. I continue working on concise, actionable wording. |
