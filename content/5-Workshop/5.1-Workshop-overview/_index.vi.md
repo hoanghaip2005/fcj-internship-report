@@ -46,7 +46,9 @@ Cognito quản lý tài khoản và đăng nhập. JWT giúp API xác minh ngư�
 
 Thiết kế này không cần máy chủ EC2, Cognito Identity Pool, luồng cấp thông tin xác thực AWS qua STS cho trình duyệt hoặc NAT Gateway.
 
-## Video demo FLASHRUSH
+## Website và video demo FLASHRUSH
+
+[Truy cập website FLASHRUSH](https://d1jcrzj4650vey.cloudfront.net/).
 
 [Xem video demo trên Google Drive](https://drive.google.com/file/d/1z2h2QY49NK0k1uhfzepWNxZrbwsTr-Vi/view?usp=sharing).
 
